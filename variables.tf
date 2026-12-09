@@ -8,6 +8,11 @@ Required:
     - resource_group_name
 Optional:
     - tags
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -16,6 +21,12 @@ EOT
     public_key          = string
     resource_group_name = string
     tags                = optional(map(string))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
